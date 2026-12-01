@@ -1,0 +1,29 @@
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .sidebar,
+  .topbar,
+  .no-print,
+  .btn,
+  .pagination {
+    display: none !important;
+  }
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+  .main-content {
+    padding: 0 !important;
+  }
+  .card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

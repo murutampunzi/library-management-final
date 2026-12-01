@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALMS | Advanced Library Management System</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/print.css" />
+</head>
+<body>
+  <div id="loading-overlay" class="loading-overlay d-none">
+    <div class="text-center">
+      <div class="spinner-border text-primary" role="status"></div>
+      <div class="small fw-semibold text-muted mt-2">Loading...</div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" id="sidebar-logo-icon">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+        <div class="min-width-0">
+          <div class="fw-bold text-white text-truncate" id="sidebar-library-name">ALMS Library</div>
+          <div class="small text-secondary" id="sidebar-role-badge">Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3 flex-grow-1">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" id="mobile-menu-btn" type="button" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <div class="global-search-box">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+              <input type="text" class="form-control bg-light border-start-0" id="global-search-input" placeholder="Global search: books, ISBN, members, transactions..." autocomplete="off" />
+            </div>
+            <div class="global-search-results d-none" id="global-search-results"></div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Notifications -->
+          <div class="dropdown">
+            <button class="btn btn-light btn-sm position-relative" id="notif-bell-btn" data-bs-toggle="dropdown" aria-expanded="false" title="Notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="notif-badge">0</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end shadow p-0" style="width: 340px;">
+              <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-light">
+                <span class="fw-semibold small">Notifications</span>
+                <a href="#/notifications" class="small text-decoration-none">View all</a>
+              </div>
+              <div id="notif-dropdown-list" style="max-height: 300px; overflow-y: auto;"></div>
+            </div>
+          </div>
+
+          <!-- User menu -->
+          <div class="dropdown">
+            <button class="btn btn-light btn-sm d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="avatar-circle" style="width: 30px; height: 30px; font-size: 0.78rem;" id="topbar-avatar">U</span>
+              <span class="d-none d-md-inline fw-semibold small" id="topbar-username">User</span>
+              <i class="fa-solid fa-chevron-down small text-muted"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li class="px-3 py-2 border-bottom small">
+                <div class="fw-bold" id="menu-fullname">User</div>
+                <div class="text-muted" id="menu-role">Role</div>
+              </li>
+              <li><a class="dropdown-item" href="#/profile"><i class="fa-solid fa-user-gear me-2 text-muted"></i>My Profile</a></li>
+              <li><a class="dropdown-item" href="#/notifications"><i class="fa-solid fa-bell me-2 text-muted"></i>Notifications</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><button class="dropdown-item text-danger" id="logout-btn" type="button"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content" id="app-content"></main>
+    </div>
+  </div>
+
+  <!-- Shared Modal -->
+  <div class="modal fade" id="app-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" id="app-modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="app-modal-title">Modal</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="app-modal-body"></div>
+        <div class="modal-footer" id="app-modal-footer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" style="z-index: 2100;"></div>
+
+  <!-- Vendor Scripts -->
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/chartjs/chart.umd.min.js"></script>
+  <script src="/vendor/jsbarcode/JsBarcode.all.min.js"></script>
+
+  <!-- Core App Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+
+  <!-- Page Modules -->
+  <script src="/js/pages/dashboardAdmin.js"></script>
+  <script src="/js/pages/dashboardLibrarian.js"></script>
+  <script src="/js/pages/dashboardMember.js"></script>
+  <script src="/js/pages/books.js"></script>
+  <script src="/js/pages/bookForm.js"></script>
+  <script src="/js/pages/bookDetails.js"></script>
+  <script src="/js/pages/categories.js"></script>
+  <script src="/js/pages/authors.js"></script>
+  <script src="/js/pages/publishers.js"></script>
+  <script src="/js/pages/members.js"></script>
+  <script src="/js/pages/memberRegister.js"></script>
+  <script src="/js/pages/memberProfile.js"></script>
+  <script src="/js/pages/borrowBooks.js"></script>
+  <script src="/js/pages/returnBooks.js"></script>
+  <script src="/js/pages/borrowingHistory.js"></script>
+  <script src="/js/pages/reservations.js"></script>
+  <script src="/js/pages/fines.js"></script>
+  <script src="/js/pages/payments.js"></script>
+  <script src="/js/pages/inventory.js"></script>
+  <script src="/js/pages/notifications.js"></script>
+  <script src="/js/pages/announcements.js"></script>
+  <script src="/js/pages/reports.js"></script>
+  <script src="/js/pages/staff.js"></script>
+  <script src="/js/pages/roles.js"></script>
+  <script src="/js/pages/auditLogs.js"></script>
+  <script src="/js/pages/settings.js"></script>
+  <script src="/js/pages/profile.js"></script>
+
+  <!-- Router & Bootstrap -->
+  <script src="/js/router.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

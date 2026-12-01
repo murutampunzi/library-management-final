@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration | Advanced Library Management System</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card" style="max-width: 560px;">
+      <div class="auth-header">
+        <div class="auth-logo-badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h4 class="fw-bold mb-1" id="library-name-title">Advanced Library Management System</h4>
+        <p class="text-muted small mb-0">Create a student library account to browse, reserve, and borrow books</p>
+      </div>
+      <div class="p-4">
+        <div id="maintenance-alert" class="alert alert-warning d-none small"></div>
+        <div id="auth-error" class="alert alert-danger d-none small"></div>
+        <div id="auth-success" class="alert alert-success d-none small"></div>
+
+        <form id="register-form" class="row g-3" novalidate>
+          <div class="col-md-6">
+            <label for="reg-fullname" class="form-label fw-semibold">Full Name *</label>
+            <input type="text" class="form-control" id="reg-fullname" placeholder="Jane Doe" required />
+          </div>
+          <div class="col-md-6">
+            <label for="reg-email" class="form-label fw-semibold">Email Address *</label>
+            <input type="email" class="form-control" id="reg-email" placeholder="jane.doe@university.edu" required autocomplete="email" />
+          </div>
+
+          <div class="col-md-6">
+            <label for="reg-username" class="form-label fw-semibold">Username (optional)</label>
+            <input type="text" class="form-control" id="reg-username" placeholder="Auto-generated if blank" autocomplete="username" />
+          </div>
+          <div class="col-md-6">
+            <label for="reg-phone" class="form-label fw-semibold">Phone Number</label>
+            <input type="text" class="form-control" id="reg-phone" placeholder="+1-555-0199" />
+          </div>
+
+          <div class="col-md-6">
+            <label for="reg-gender" class="form-label fw-semibold">Gender (optional)</label>
+            <select class="form-select" id="reg-gender">
+              <option value="">Prefer not to specify</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other</option>
+              <option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="reg-dob" class="form-label fw-semibold">Date of Birth (optional)</label>
+            <input type="date" class="form-control" id="reg-dob" />
+          </div>
+
+          <div class="col-12">
+            <label for="reg-address" class="form-label fw-semibold">Address</label>
+            <input type="text" class="form-control" id="reg-address" placeholder="Campus Hall / Residential Address" />
+          </div>
+
+          <div class="col-md-6">
+            <label for="password" class="form-label fw-semibold">Password * (min 8 chars)</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" minlength="8" required autocomplete="new-password" />
+              <button class="btn btn-outline-secondary" type="button" id="toggle-password" aria-label="Toggle password visibility">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="reg-confirm-password" class="form-label fw-semibold">Confirm Password *</label>
+            <input type="password" class="form-control" id="reg-confirm-password" minlength="8" required autocomplete="new-password" />
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" id="register-submit-btn">
+              <i class="fa-solid fa-user-plus me-1"></i> Create Student Account
+            </button>
+          </div>
+        </form>
+
+        <div class="text-center mt-3 small">
+          Already have a library account? <a href="/login.html" class="fw-semibold text-decoration-none">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>
